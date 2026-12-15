@@ -1,0 +1,9 @@
+﻿{
+  "name": "ANO Batfish Server",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [9996, 9997],
+  "postStartCommand": "bash -c 'if docker ps -a --format \"{{.Names}}\" | grep -qx batfish; then docker start batfish; else docker run -d --name batfish --restart unless-stopped -p 9996:9996 -p 9997:9997 batfish/batfish; fi'"
+}
